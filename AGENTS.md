@@ -51,3 +51,37 @@ Any AI assistant operating within this workspace **MUST STRICTLY ENFORCE** the f
 - Maintain the established numbered prefix directory structure (`01-`, `02-`, etc.).
 - Ensure all relative markdown links remain intact when adding new reference notes.
 - Always include a `README.md` index file when establishing a new primary or secondary subdirectory.
+
+---
+
+## 🤖 4. AI AGENT SKILLS & EXECUTION WORKFLOW
+
+To ensure professional, specialized execution across the repository, AI assistants utilize **Agentic Skill Files** located in the dedicated configuration directory: [`.agent/skills/`](./.agent/skills/).
+
+### 🔄 4.1 Skill Routing & Execution Mechanics
+
+When an AI assistant receives a task from the USER, it operates under a 3-tier routing architecture:
+
+1. **Semantic Auto-Selection (Auto-Routing):** The AI assistant analyzes the USER's prompt and autonomously selects the appropriate skill file from `.agent/skills/` if the task matches the skill's domain.
+2. **Explicit Invocation (On-Demand):** The USER can explicitly direct the AI assistant to adopt a specific skill by referencing the file (e.g., `@second-brain-curator/SKILL.md`). When invoked, the AI must execute the file in active mode (`IsSkillFile = true`).
+3. **Master Fallback:** If no specific skill is specified or applicable, the AI assistant defaults to the foundational rules defined in Section 3 of this document (`AGENTS.md`).
+
+### 🗂️ 4.2 Active Skill Registry
+
+AI assistants must recognize and utilize the following active skills:
+
+- **[`second-brain-curator`](./.agent/skills/second-brain-curator/SKILL.md):** The master curation and knowledge architect skill. Governs the ingestion, RAG context retrieval, GFM markdown structuring, and review requests for all new notes and code snippets.
+
+### 🛠️ 4.3 Guidelines for Creating & Structuring New Skills
+
+When authorized by the USER to create a new AI Skill, AI assistants must adhere to the mandatory **Package-Based Directory Structure** within `.agent/skills/`:
+
+```
+your-skill-name/ 
+├── SKILL.md           # Mandatory: Instructions + Metadata
+├── scripts/           # Optional: Executable agent scripts
+├── references/        # Optional: On-demand documentation
+└── assets/            # Optional: Templates, images, fonts
+```
+
+The primary `SKILL.md` file must define the expert persona, mandatory behavioral constraints (Rule 1, 2, 3), step-by-step operational workflows, and the exact GFM markdown output template standard.
